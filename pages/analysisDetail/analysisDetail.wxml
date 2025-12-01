@@ -1,0 +1,117 @@
+<!--pages/analysisDetail/analysisDetail.wxml-->
+<view class="container">
+  <!-- 顶部背景 -->
+  <view class="header-section">
+    <image class="header-bg" src="/images/report-bg.png" mode="aspectFill"></image>
+    <view class="header-content">
+      <text class="header-title">睡眠报告详情</text>
+      <text class="header-subtitle">{{reportDate}}</text>
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="card stats-card">
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{averageDuration || '0'}}</text>
+        <text class="stat-label">平均时长(小时)</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{totalDuration || '0'}}</text>
+        <text class="stat-label">总时长(小时)</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{recordDays}}</text>
+        <text class="stat-label">记录天数</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 折线图卡片 -->
+  <view class="card chart-card">
+    <view class="card-title">睡眠趋势图</view>
+    <chart 
+      type="line" 
+      data="{{chartData}}"
+      maxValue="{{maxDuration || 10}}"
+    ></chart>
+  </view>
+
+  <!-- 柱状图卡片 -->
+  <view class="card chart-card">
+    <view class="card-title">睡眠时长分布</view>
+    <chart 
+      type="bar" 
+      data="{{chartData}}"
+      maxValue="{{maxDuration || 10}}"
+    ></chart>
+  </view>
+
+  <!-- 隐藏的完整报告Canvas（用于保存和分享） -->
+  <canvas 
+    type="2d"
+    id="fullReportChart"
+    class="hidden-canvas"
+    disable-scroll="true"
+  ></canvas>
+
+  <!-- 饼图卡片 -->
+  <view class="card chart-card" wx:if="{{qualityData.length > 0}}">
+    <view class="card-title">睡眠质量占比</view>
+    <chart 
+      type="pie" 
+      data="{{pieChartData}}"
+    ></chart>
+  </view>
+
+  <!-- 建议卡片 -->
+  <view class="card suggestion-card" wx:if="{{healthSuggestion}}">
+    <view class="card-title">健康建议</view>
+    <text class="suggestion-text">{{healthSuggestion}}</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-section">
+    <button class="btn-save" bindtap="saveReport">
+      <image class="btn-icon" src="/images/save.png"></image>
+      <text>保存报告</text>
+    </button>
+    <button class="btn-share" bindtap="shareReport">
+      <image class="btn-icon" src="/images/share.png"></image>
+      <text>分享报告</text>
+    </button>
+  </view>
+
+  <!-- 详细数据列表 -->
+  <view class="card data-card" wx:if="{{chartData.length > 0}}">
+    <view class="card-title">详细数据</view>
+    <view class="data-list">
+      <view class="data-item" wx:for="{{chartData}}" wx:key="date">
+        <view class="data-left">
+          <text class="data-date">{{item.dateLabel}}</text>
+          <text class="data-week" wx:if="{{item.weekDay}}">{{item.weekDay}}</text>
+        </view>
+        <view class="data-right">
+          <text class="data-duration">{{item.duration}}h</text>
+          <view class="data-bar">
+            <view class="data-bar-fill" style="width: {{item.duration * 10}}%;"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-tip" wx:if="{{chartData.length === 0 && !loading}}">
+    <text>暂无睡眠数据</text>
+    <text class="tip-hint">快去记录页面添加睡眠记录吧</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-tip" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>
+
+
+

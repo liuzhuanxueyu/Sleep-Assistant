@@ -1,0 +1,182 @@
+<!--pages/analysis/analysis.wxml-->
+<view class="container {{theme === 'dark' ? 'dark' : ''}}" >
+  <!-- 时间范围选择 -->
+  <view class="range-selector">
+    <picker mode="selector" range="{{rangeOptions}}" value="{{rangeIndex}}" bindchange="onRangeChange">
+      <view class="range-picker">
+        <text class="range-text">最近 {{rangeOptions[rangeIndex]}}</text>
+        <text class="range-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 核心指标卡片 -->
+  <view class="card metrics-card">
+    <view class="card-title">📊 睡眠指标</view>
+    
+    <view class="metrics-grid">
+      <!-- 平均时长 -->
+      <view class="metric-item primary">
+        <text class="metric-value large">{{averageDuration || '--'}}</text>
+        <text class="metric-unit">小时</text>
+        <text class="metric-label">平均时长</text>
+      </view>
+      
+      <!-- 睡眠效率 -->
+      <view class="metric-item {{sleepEfficiency >= 85 ? 'good' : (sleepEfficiency >= 75 ? 'warning' : 'bad')}}">
+        <text class="metric-value">{{sleepEfficiency || '--'}}</text>
+        <text class="metric-unit">%</text>
+        <text class="metric-label">睡眠效率</text>
+        <text class="metric-target">目标≥85%</text>
+      </view>
+      
+      <!-- 社会时差 -->
+      <view class="metric-item {{socialJetlag <= 60 ? 'good' : (socialJetlag <= 90 ? 'warning' : 'bad')}}">
+        <text class="metric-value">{{socialJetlag || '--'}}</text>
+        <text class="metric-unit">分钟</text>
+        <text class="metric-label">社会时差</text>
+        <text class="metric-target">目标≤60min</text>
+      </view>
+      
+      <!-- 睡眠负债 -->
+      <view class="metric-item {{sleepDebt <= 3 ? 'good' : (sleepDebt <= 7 ? 'warning' : 'bad')}}">
+        <text class="metric-value">{{sleepDebt || '--'}}</text>
+        <text class="metric-unit">小时</text>
+        <text class="metric-label">睡眠负债</text>
+        <text class="metric-target">目标≤3h</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 变异性指标 -->
+  <view class="card variability-card">
+    <view class="card-title">📈 作息规律性</view>
+    
+    <view class="variability-grid">
+      <view class="variability-item">
+        <view class="variability-header">
+          <text class="var-icon">🌙</text>
+          <text class="var-label">就寝变异性</text>
+        </view>
+        <view class="variability-value {{bedtimeVariability <= 30 ? 'good' : (bedtimeVariability <= 60 ? 'warning' : 'bad')}}">
+          <text class="var-number">{{bedtimeVariability || '--'}}</text>
+          <text class="var-unit">分钟</text>
+        </view>
+        <text class="var-hint">{{bedtimeVariability <= 30 ? '✓ 作息规律' : (bedtimeVariability <= 60 ? '⚠ 略有波动' : '✗ 需要改善')}}</text>
+      </view>
+      
+      <view class="variability-item">
+        <view class="variability-header">
+          <text class="var-icon">☀️</text>
+          <text class="var-label">起床变异性</text>
+        </view>
+        <view class="variability-value {{waketimeVariability <= 30 ? 'good' : (waketimeVariability <= 60 ? 'warning' : 'bad')}}">
+          <text class="var-number">{{waketimeVariability || '--'}}</text>
+          <text class="var-unit">分钟</text>
+        </view>
+        <text class="var-hint">{{waketimeVariability <= 30 ? '✓ 起床规律' : (waketimeVariability <= 60 ? '⚠ 略有波动' : '✗ 需要改善')}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 工作日/周末对比 -->
+  <view class="card compare-card" wx:if="{{weekdayAvg || weekendAvg}}">
+    <view class="card-title">📅 工作日 vs 周末</view>
+    
+    <view class="compare-grid">
+      <view class="compare-item weekday">
+        <text class="compare-label">工作日</text>
+        <text class="compare-value">{{weekdayAvg || '--'}} h</text>
+        <text class="compare-count">{{weekdayData.length}} 条记录</text>
+      </view>
+      
+      <view class="compare-divider">
+        <text class="divider-text">VS</text>
+      </view>
+      
+      <view class="compare-item weekend">
+        <text class="compare-label">周末</text>
+        <text class="compare-value">{{weekendAvg || '--'}} h</text>
+        <text class="compare-count">{{weekendData.length}} 条记录</text>
+      </view>
+    </view>
+    
+    <view class="compare-tip" wx:if="{{weekdayAvg && weekendAvg}}">
+      <text wx:if="{{weekendAvg - weekdayAvg > 1}}">⚠️ 周末睡眠时间明显增加，可能存在工作日睡眠不足</text>
+      <text wx:elif="{{weekdayAvg - weekendAvg > 1}}">⚠️ 工作日睡眠时间更长，可能存在周末熬夜</text>
+      <text wx:else>✓ 工作日和周末睡眠时间较为一致</text>
+    </view>
+  </view>
+  
+  <!-- 图表卡片 -->
+  <view class="card chart-card">
+    <view class="card-title">💤 睡眠趋势图</view>
+    <chart 
+      type="line" 
+      data="{{chartData}}"
+      maxValue="{{maxDuration || 10}}"
+    ></chart>
+    <view class="chart-tips">
+      <text class="tip-text">横轴：日期 | 纵轴：睡眠时长（小时）</text>
+    </view>
+  </view>
+  
+  <!-- 建议区域 -->
+  <view class="card suggest-card" wx:if="{{suggestion}}">
+    <view class="suggest-section">
+      <view class="suggest-icon" wx:if="{{suggestionType}}">
+        <image 
+          wx:if="{{suggestionType === 'good'}}" 
+          src="/images/sleep-good.png" 
+          class="status-icon"
+        ></image>
+        <image 
+          wx:if="{{suggestionType === 'normal'}}" 
+          src="/images/sleep-normal.png" 
+          class="status-icon"
+        ></image>
+        <image 
+          wx:if="{{suggestionType === 'bad'}}" 
+          src="/images/sleep-bad.png" 
+          class="status-icon"
+        ></image>
+      </view>
+      <text class="suggest-text">{{suggestion}}</text>
+    </view>
+
+    <!-- 查看详细报告按钮 -->
+    <button class="btn-report" bindtap="goToDetail" wx:if="{{chartData.length > 0}}">
+      <image class="btn-icon" src="/images/report.png"></image>
+      <text>查看详细报告</text>
+    </button>
+  </view>
+  
+  <!-- 详细数据 -->
+  <view class="card data-list-card" wx:if="{{chartData.length > 0}}">
+    <view class="card-title">📋 详细数据</view>
+    <view class="data-list">
+      <view class="data-item" wx:for="{{chartData}}" wx:key="date">
+        <view class="data-date">{{item.dateLabel}}</view>
+        <view class="data-bar-wrapper">
+          <view class="data-bar" style="width: {{item.duration > 0 ? (item.duration / maxDuration * 100) : 0}}%;"></view>
+        </view>
+        <view class="data-duration">
+          <text class="duration-value">{{item.duration}}h</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 空状态 -->
+  <view class="empty-tip" wx:if="{{chartData.length === 0 && !loading}}">
+    <text class="empty-icon">📊</text>
+    <text>暂无睡眠数据</text>
+    <text class="tip-hint">快去记录页面添加睡眠记录吧</text>
+  </view>
+  
+  <!-- 加载状态 -->
+  <view class="loading-tip" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+</view>

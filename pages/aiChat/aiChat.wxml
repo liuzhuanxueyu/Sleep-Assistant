@@ -1,0 +1,284 @@
+<!--pages/aiChat/aiChat.wxml-->
+<view class="container">
+  <!-- API Key 未设置时的提示 -->
+  <view class="setup-card" wx:if="{{!apiKeySet}}">
+    <view class="setup-icon">🔑</view>
+    <text class="setup-title">配置 AI 服务</text>
+    <text class="setup-desc">输入您的 AiHubMix API Key 以启用 AI 分析功能</text>
+    
+    <view class="input-group">
+      <input 
+        class="api-input" 
+        type="text" 
+        placeholder="请输入 API Key"
+        password="{{!showApiKey}}"
+        value="{{apiKeyInput}}"
+        bindinput="onApiKeyInput"
+      />
+      <view class="eye-icon" bindtap="toggleShowApiKey">
+        <text>{{showApiKey ? '👁️' : '👁️‍🗨️'}}</text>
+      </view>
+    </view>
+    
+    <view class="model-select">
+      <text class="select-label">选择模型</text>
+      <picker mode="selector" range="{{modelList}}" range-key="name" value="{{selectedModelIndex}}" bindchange="onModelChange">
+        <view class="model-picker">
+          <text class="model-name">{{modelList[selectedModelIndex].name}}</text>
+          <text class="model-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+    
+    <button class="save-btn" bindtap="saveApiKey">保存配置</button>
+    
+    <view class="help-link" bindtap="showApiHelp">
+      <text class="help-icon">❓</text>
+      <text class="help-text">如何获取 API Key？</text>
+    </view>
+  </view>
+
+  <!-- 主界面 -->
+  <view class="main-content" wx:if="{{apiKeySet}}">
+    <!-- 头部工具栏 -->
+    <view class="toolbar">
+      <view class="toolbar-left">
+        <text class="model-badge">{{currentModel}}</text>
+      </view>
+      <view class="toolbar-right">
+        <view class="tool-btn" bindtap="showSettings">
+          <text>⚙️</text>
+        </view>
+        <view class="tool-btn" bindtap="clearChat">
+          <text>🗑️</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快捷分析按钮 -->
+    <scroll-view class="quick-actions" scroll-y wx:if="{{messages.length === 0}}">
+      <view class="welcome-section">
+        <text class="welcome-icon">🤖</text>
+        <text class="welcome-title">AI 睡眠助手</text>
+        <text class="welcome-desc">{{sleepData && sleepData.length > 0 ? '基于您的睡眠数据，提供个性化分析与建议' : '随时向我咨询睡眠相关问题'}}</text>
+      </view>
+      
+      <!-- 有睡眠数据时显示快捷分析 -->
+      <view class="action-grid" wx:if="{{sleepData && sleepData.length > 0}}">
+        <view class="action-card" bindtap="quickAnalysis" data-range="7">
+          <text class="action-icon">📊</text>
+          <text class="action-title">7天睡眠分析</text>
+          <text class="action-desc">分析近一周睡眠质量</text>
+        </view>
+        
+        <view class="action-card" bindtap="quickAnalysis" data-range="14">
+          <text class="action-icon">📈</text>
+          <text class="action-title">14天深度分析</text>
+          <text class="action-desc">发现睡眠模式与问题</text>
+        </view>
+        
+        <view class="action-card" bindtap="quickAnalysis" data-range="30">
+          <text class="action-icon">📋</text>
+          <text class="action-title">月度报告</text>
+          <text class="action-desc">全面睡眠健康评估</text>
+        </view>
+        
+        <view class="action-card" bindtap="askQuestion" data-question="improve">
+          <text class="action-icon">💡</text>
+          <text class="action-title">改善建议</text>
+          <text class="action-desc">获取个性化改善方案</text>
+        </view>
+      </view>
+
+      <!-- 没有睡眠数据时显示聊天引导 -->
+      <view class="chat-guide" wx:if="{{!sleepData || sleepData.length === 0}}">
+        <view class="guide-tip">
+          <text class="tip-icon">💬</text>
+          <text class="tip-text">您还没有睡眠记录，但可以随时向我咨询：</text>
+        </view>
+        <view class="guide-questions">
+          <view class="guide-question" bindtap="askGuideQuestion" data-question="如何改善睡眠质量？">
+            <text>如何改善睡眠质量？</text>
+          </view>
+          <view class="guide-question" bindtap="askGuideQuestion" data-question="什么是CBT-I认知行为治疗？">
+            <text>什么是CBT-I？</text>
+          </view>
+          <view class="guide-question" bindtap="askGuideQuestion" data-question="睡前应该避免什么？">
+            <text>睡前应该避免什么？</text>
+          </view>
+          <view class="guide-question" bindtap="askGuideQuestion" data-question="4-7-8呼吸法怎么做？">
+            <text>4-7-8呼吸法怎么做？</text>
+          </view>
+        </view>
+        <view class="guide-record-tip">
+          <text class="record-icon">📝</text>
+          <text class="record-text">记录睡眠数据后，我可以为您提供更个性化的分析</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 聊天消息列表 -->
+    <scroll-view 
+      class="chat-list" 
+      scroll-y 
+      scroll-into-view="{{scrollToMessage}}"
+      wx:if="{{messages.length > 0}}"
+    >
+      <view class="message-wrapper" wx:for="{{messages}}" wx:key="id" id="msg-{{item.id}}">
+        <!-- 用户消息 -->
+        <view class="message user-message" wx:if="{{item.role === 'user'}}">
+          <view class="message-content">
+            <text class="message-text">{{item.content}}</text>
+          </view>
+          <view class="message-avatar user-avatar">
+            <text>👤</text>
+          </view>
+        </view>
+        
+        <!-- AI 消息 -->
+        <view class="message ai-message" wx:if="{{item.role === 'assistant'}}">
+          <view class="message-avatar ai-avatar">
+            <text>🤖</text>
+          </view>
+          <view class="message-content">
+            <!-- 结构化分析结果 -->
+            <view class="analysis-result" wx:if="{{item.analysisData}}">
+              <view class="result-section" wx:if="{{item.analysisData.summary}}">
+                <text class="section-title">📝 概述</text>
+                <text class="section-content">{{item.analysisData.summary}}</text>
+              </view>
+              
+              <view class="result-section" wx:if="{{item.analysisData.risks && item.analysisData.risks.length > 0}}">
+                <text class="section-title">⚠️ 风险提示</text>
+                <view class="risk-list">
+                  <text class="risk-item" wx:for="{{item.analysisData.risks}}" wx:key="*this" wx:for-item="risk">• {{risk}}</text>
+                </view>
+              </view>
+              
+              <view class="result-section" wx:if="{{item.analysisData.recommendations && item.analysisData.recommendations.length > 0}}">
+                <text class="section-title">💡 建议</text>
+                <view class="recommendation-list">
+                  <view class="recommendation-item" wx:for="{{item.analysisData.recommendations}}" wx:key="title" wx:for-item="rec">
+                    <text class="rec-title">{{rec.title}}</text>
+                    <text class="rec-detail">{{rec.detail}}</text>
+                  </view>
+                </view>
+              </view>
+              
+              <view class="result-section" wx:if="{{item.analysisData.nextWeekPlan}}">
+                <text class="section-title">📅 下周计划</text>
+                <view class="plan-content">
+                  <text class="plan-item">🌅 固定起床：{{item.analysisData.nextWeekPlan.fixedWake}}</text>
+                  <text class="plan-item">🌙 就寝窗口：{{item.analysisData.nextWeekPlan.bedWindow.start}} - {{item.analysisData.nextWeekPlan.bedWindow.end}}</text>
+                  <view class="plan-routines" wx:if="{{item.analysisData.nextWeekPlan.windDown}}">
+                    <text class="plan-subtitle">睡前放松：</text>
+                    <text class="routine-item" wx:for="{{item.analysisData.nextWeekPlan.windDown}}" wx:key="*this" wx:for-item="routine">• {{routine}}</text>
+                  </view>
+                </view>
+              </view>
+              
+              <view class="result-section metrics-section" wx:if="{{item.analysisData.keyMetrics}}">
+                <text class="section-title">📊 关键指标</text>
+                <view class="metrics-grid">
+                  <view class="metric-item">
+                    <text class="metric-value">{{item.analysisData.keyMetrics.avgSleepHours || '--'}}</text>
+                    <text class="metric-label">平均睡眠(小时)</text>
+                  </view>
+                  <view class="metric-item">
+                    <text class="metric-value">{{item.analysisData.keyMetrics.avgSE || '--'}}%</text>
+                    <text class="metric-label">睡眠效率</text>
+                  </view>
+                  <view class="metric-item">
+                    <text class="metric-value">{{item.analysisData.keyMetrics.socialJetlagMin || '--'}}</text>
+                    <text class="metric-label">社会时差(分钟)</text>
+                  </view>
+                </view>
+              </view>
+              
+              <!-- 分享按钮 -->
+              <view class="share-section" wx:if="{{item.analysisData.shareText}}">
+                <button class="share-btn" bindtap="shareAnalysis" data-index="{{index}}">
+                  <text class="share-icon">📤</text>
+                  <text>生成分享海报</text>
+                </button>
+              </view>
+            </view>
+            
+            <!-- 普通文本消息 -->
+            <text class="message-text" wx:else>{{item.content}}</text>
+          </view>
+        </view>
+        
+        <!-- 加载中 -->
+        <view class="message ai-message" wx:if="{{item.role === 'loading'}}">
+          <view class="message-avatar ai-avatar">
+            <text>🤖</text>
+          </view>
+          <view class="message-content loading-content">
+            <view class="loading-dots">
+              <view class="dot"></view>
+              <view class="dot"></view>
+              <view class="dot"></view>
+            </view>
+            <text class="loading-text">AI 正在分析...</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 输入框 -->
+    <view class="input-bar">
+      <view class="input-wrapper">
+        <input 
+          class="chat-input" 
+          placeholder="输入问题或选择上方快捷分析..."
+          value="{{inputValue}}"
+          bindinput="onInput"
+          bindconfirm="sendMessage"
+          confirm-type="send"
+        />
+        <view class="send-btn {{inputValue ? 'active' : ''}}" bindtap="sendMessage">
+          <text>➤</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置弹窗 -->
+  <view class="settings-modal" wx:if="{{showSettingsModal}}" bindtap="hideSettings">
+    <view class="settings-content" catchtap>
+      <view class="settings-header">
+        <text class="settings-title">设置</text>
+        <view class="close-btn" bindtap="hideSettings">✕</view>
+      </view>
+      
+      <view class="settings-body">
+        <view class="setting-item">
+          <text class="setting-label">API Key</text>
+          <input 
+            class="setting-input" 
+            type="text" 
+            placeholder="请输入 API Key"
+            password="{{!showApiKey}}"
+            value="{{apiKeyInput}}"
+            bindinput="onApiKeyInput"
+          />
+        </view>
+        
+        <view class="setting-item">
+          <text class="setting-label">模型</text>
+          <picker mode="selector" range="{{modelList}}" range-key="name" value="{{selectedModelIndex}}" bindchange="onModelChange">
+            <view class="model-picker-inline">
+              <text>{{modelList[selectedModelIndex].name}}</text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+        
+        <button class="settings-save-btn" bindtap="saveSettings">保存</button>
+        <button class="settings-clear-btn" bindtap="clearApiKey">清除 API Key</button>
+      </view>
+    </view>
+  </view>
+</view>
+

@@ -1,0 +1,211 @@
+<!--pages/addRecord/addRecord.wxml-->
+<view class="container {{theme === 'dark' ? 'dark' : ''}}">
+  <!-- 基本信息卡片 -->
+  <view class="card">
+    <view class="card-title">📅 基本信息</view>
+    
+    <!-- 日期选择 -->
+    <view class="form-item">
+      <text class="label">日期</text>
+      <picker mode="date" value="{{date}}" bindchange="onDateChange" class="picker">
+        <view class="picker-text">{{date || '请选择日期'}}</view>
+      </picker>
+    </view>
+    
+    <!-- 入睡时间选择 -->
+    <view class="form-item">
+      <text class="label">入睡时间</text>
+      <picker mode="time" value="{{sleepStart}}" bindchange="onSleepStartChange" class="picker">
+        <view class="picker-text">{{sleepStart || '请选择'}}</view>
+      </picker>
+    </view>
+    
+    <!-- 起床时间选择 -->
+    <view class="form-item">
+      <text class="label">起床时间</text>
+      <picker mode="time" value="{{sleepEnd}}" bindchange="onSleepEndChange" class="picker">
+        <view class="picker-text">{{sleepEnd || '请选择'}}</view>
+      </picker>
+    </view>
+    
+    <!-- 睡眠时长显示 -->
+    <view class="duration-display" wx:if="{{duration}}">
+      <text class="duration-label">睡眠时长</text>
+      <text class="duration-value">{{duration}} 小时</text>
+    </view>
+  </view>
+
+  <!-- 睡眠质量卡片 -->
+  <view class="card">
+    <view class="card-title">⭐ 睡眠质量</view>
+    
+    <view class="quality-selector">
+      <view 
+        class="quality-item {{qualityRating === item.value ? 'selected' : ''}}"
+        wx:for="{{qualityOptions}}"
+        wx:key="value"
+        bindtap="selectQuality"
+        data-value="{{item.value}}"
+      >
+        <text class="quality-icon">{{item.icon}}</text>
+        <text class="quality-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 睡眠细节卡片 -->
+  <view class="card">
+    <view class="card-title">🔍 睡眠细节</view>
+    
+    <!-- 入睡延迟 -->
+    <view class="detail-item">
+      <view class="detail-info">
+        <text class="detail-icon">⏱️</text>
+        <view class="detail-text">
+          <text class="detail-label">入睡所需时间</text>
+          <text class="detail-desc">躺下后多久入睡</text>
+        </view>
+      </view>
+      <view class="detail-control">
+        <view class="control-btn" bindtap="adjustFallAsleepDelay" data-action="minus">-</view>
+        <text class="control-value">{{fallAsleepDelay}} 分钟</text>
+        <view class="control-btn" bindtap="adjustFallAsleepDelay" data-action="plus">+</view>
+      </view>
+    </view>
+    
+    <!-- 夜醒次数 -->
+    <view class="detail-item">
+      <view class="detail-info">
+        <text class="detail-icon">👁️</text>
+        <view class="detail-text">
+          <text class="detail-label">夜间醒来次数</text>
+          <text class="detail-desc">不包括最后一次起床</text>
+        </view>
+      </view>
+      <view class="detail-control">
+        <view class="control-btn" bindtap="adjustWakeCount" data-action="minus">-</view>
+        <text class="control-value">{{wakeCount}} 次</text>
+        <view class="control-btn" bindtap="adjustWakeCount" data-action="plus">+</view>
+      </view>
+    </view>
+    
+    <!-- 夜醒时长 -->
+    <view class="detail-item" wx:if="{{wakeCount > 0}}">
+      <view class="detail-info">
+        <text class="detail-icon">⏰</text>
+        <view class="detail-text">
+          <text class="detail-label">夜醒总时长</text>
+          <text class="detail-desc">醒来后清醒的总时间</text>
+        </view>
+      </view>
+      <view class="detail-control">
+        <view class="control-btn" bindtap="adjustWakeMinutes" data-action="minus">-</view>
+        <text class="control-value">{{wakeMinutes}} 分钟</text>
+        <view class="control-btn" bindtap="adjustWakeMinutes" data-action="plus">+</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 标签卡片 -->
+  <view class="card">
+    <view class="card-title">🏷️ 影响因素</view>
+    <text class="card-subtitle">选择可能影响睡眠的因素</text>
+    
+    <view class="tags-section">
+      <view class="tags-category">
+        <text class="category-label">饮食摄入</text>
+        <view class="tags-list">
+          <view 
+            class="tag-item {{selectedTags.indexOf(item.id) > -1 ? 'selected' : ''}}"
+            wx:for="{{availableTags}}"
+            wx:key="id"
+            wx:if="{{item.category === 'intake'}}"
+            bindtap="toggleTag"
+            data-id="{{item.id}}"
+          >
+            <text class="tag-icon">{{item.icon}}</text>
+            <text class="tag-name">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="tags-category">
+        <text class="category-label">日间活动</text>
+        <view class="tags-list">
+          <view 
+            class="tag-item {{selectedTags.indexOf(item.id) > -1 ? 'selected' : ''}}"
+            wx:for="{{availableTags}}"
+            wx:key="id"
+            wx:if="{{item.category === 'activity'}}"
+            bindtap="toggleTag"
+            data-id="{{item.id}}"
+          >
+            <text class="tag-icon">{{item.icon}}</text>
+            <text class="tag-name">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="tags-category">
+        <text class="category-label">情绪状态</text>
+        <view class="tags-list">
+          <view 
+            class="tag-item {{selectedTags.indexOf(item.id) > -1 ? 'selected' : ''}}"
+            wx:for="{{availableTags}}"
+            wx:key="id"
+            wx:if="{{item.category === 'mood'}}"
+            bindtap="toggleTag"
+            data-id="{{item.id}}"
+          >
+            <text class="tag-icon">{{item.icon}}</text>
+            <text class="tag-name">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="tags-category">
+        <text class="category-label">睡眠情况</text>
+        <view class="tags-list">
+          <view 
+            class="tag-item {{selectedTags.indexOf(item.id) > -1 ? 'selected' : ''}}"
+            wx:for="{{availableTags}}"
+            wx:key="id"
+            wx:if="{{item.category === 'sleep'}}"
+            bindtap="toggleTag"
+            data-id="{{item.id}}"
+          >
+            <text class="tag-icon">{{item.icon}}</text>
+            <text class="tag-name">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注卡片 -->
+  <view class="card">
+    <view class="card-title">📝 备注</view>
+    <textarea 
+      class="textarea" 
+      placeholder="记录今天的睡眠情况、梦境或其他想法..." 
+      value="{{remark}}"
+      bindinput="onRemarkInput"
+      maxlength="500"
+      auto-height
+    ></textarea>
+  </view>
+  
+  <!-- 保存按钮 -->
+  <view class="save-section">
+    <button class="save-btn {{canSave ? '' : 'disabled'}}" bindtap="saveRecord" disabled="{{!canSave}}">
+      <image class="btn-icon" src="{{btnIconPath}}"></image>
+      <text>{{isEdit ? '更新记录' : '保存记录'}}</text>
+    </button>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-overlay" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+</view>

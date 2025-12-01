@@ -1,0 +1,92 @@
+<!--pages/suggest/suggest.wxml-->
+<view class="container">
+  <!-- 平均时长卡片 -->
+  <view class="card stats-card" wx:if="{{averageDuration !== null}}">
+    <view class="stats-header">
+      <text class="stats-label">您的平均睡眠时长</text>
+      <text class="stats-value">{{averageDuration}} 小时</text>
+    </view>
+  </view>
+
+  <!-- 个性化建议卡片 -->
+  <view class="card suggestion-card" wx:if="{{suggestionText}}">
+    <view class="card-title">
+      <image src="/images/suggest-bg.png" class="title-icon"></image>
+      <text>个性化建议</text>
+    </view>
+    <view class="suggestion-content">
+      <text class="suggestion-text">{{suggestionText}}</text>
+    </view>
+  </view>
+
+  <!-- 睡前准备清单 -->
+  <view class="card checklist-card">
+    <view class="card-title">
+      <image src="/images/suggest-bg.png" class="title-icon"></image>
+      <text>睡前准备清单</text>
+    </view>
+    <view class="checklist">
+      <view 
+        class="checklist-item {{item.expanded ? 'expanded' : ''}}" 
+        wx:for="{{checklist}}" 
+        wx:key="index"
+        bindtap="toggleChecklist"
+        data-index="{{index}}"
+      >
+        <view class="checklist-header">
+          <view class="checklist-number">{{index + 1}}</view>
+          <text class="checklist-title">{{item.title}}</text>
+          <text class="checklist-arrow {{item.expanded ? 'expanded' : ''}}">›</text>
+        </view>
+        <view class="checklist-content" wx:if="{{item.expanded}}">
+          <text class="checklist-desc">{{item.description}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 放松技巧 -->
+  <view class="card relaxation-card">
+    <view class="card-title">
+      <image src="/images/suggest-bg.png" class="title-icon"></image>
+      <text>放松技巧</text>
+    </view>
+    <view class="relaxation-list">
+      <view 
+        class="relaxation-item {{item.expanded ? 'expanded' : ''}}" 
+        wx:for="{{relaxationTechniques}}" 
+        wx:key="index"
+        bindtap="toggleRelaxation"
+        data-index="{{index}}"
+      >
+        <view class="relaxation-header">
+          <image src="/images/suggest.png" class="relaxation-icon"></image>
+          <view class="relaxation-title-wrap">
+            <text class="relaxation-title">{{item.name}}</text>
+            <text class="relaxation-subtitle">{{item.subtitle}}</text>
+          </view>
+          <text class="relaxation-arrow {{item.expanded ? 'expanded' : ''}}">›</text>
+        </view>
+        <view class="relaxation-content" wx:if="{{item.expanded}}">
+          <view class="relaxation-steps" wx:for="{{item.steps}}" wx:key="*this" wx:for-item="step">
+            <view class="step-item">
+              <text class="step-number">{{step.number}}</text>
+              <text class="step-text">{{step.text}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-tip" wx:if="{{averageDuration === null && !loading}}">
+    <text>暂无睡眠数据</text>
+    <text class="tip-hint">快去记录页面添加睡眠记录，获取个性化建议</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-tip" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

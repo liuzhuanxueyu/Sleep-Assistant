@@ -1,0 +1,1019 @@
+/* pages/home/home.wxss */
+
+/* ===== 容器 ===== */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(165deg, #eef2ff 0%, #f8fafc 40%, #ffffff 100%);
+  padding: 0 32rpx 140rpx;
+  transition: background 0.3s ease;
+}
+
+/* 深色模式 */
+.container.dark {
+  background: linear-gradient(165deg, #0f172a 0%, #1e1b4b 40%, #1e293b 100%);
+}
+
+.container.dark .card {
+  background: #1e293b;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.3);
+}
+
+.container.dark .card-title,
+.container.dark .alarm-title,
+.container.dark .records-title,
+.container.dark .setting-label,
+.container.dark .switch-label,
+.container.dark .music-label,
+.container.dark .record-date,
+.container.dark .alarm-label,
+.container.dark .music-name {
+  color: #f1f5f9;
+}
+
+.container.dark .subtitle,
+.container.dark .setting-hint,
+.container.dark .record-time,
+.container.dark .status-text {
+  color: #94a3b8;
+}
+
+.container.dark .delay-setting,
+.container.dark .alarm-card,
+.container.dark .recent-records,
+.container.dark .sleep-status {
+  background: #1e293b;
+}
+
+.container.dark .delay-input {
+  background: #334155;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+.container.dark .music-item {
+  background: #334155;
+}
+
+.container.dark .music-item.selected {
+  background: rgba(99, 102, 241, 0.3);
+}
+
+.container.dark .alarm-picker-item {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: rgba(99, 102, 241, 0.5);
+}
+
+.container.dark .alarm-countdown-display {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.container.dark .alarm-status {
+  background: rgba(99, 102, 241, 0.2);
+}
+
+.container.dark .tag {
+  background: #334155;
+  color: #94a3b8;
+}
+
+.container.dark .suggestion-card {
+  background: #1e293b;
+}
+
+.container.dark .suggestion-item {
+  background: #334155;
+}
+
+.container.dark .suggestion-tip {
+  background: rgba(245, 158, 11, 0.2);
+}
+
+.container.dark .tip-text {
+  color: #fbbf24;
+}
+
+.container.dark .avg-label {
+  color: #94a3b8;
+}
+
+.container.dark .action-btn.secondary {
+  background: #334155;
+  color: #94a3b8;
+}
+
+/* ===== 头部 ===== */
+.header {
+  padding: 60rpx 0 40rpx;
+  text-align: center;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.header-left,
+.header-right {
+  width: 80rpx;
+}
+
+.header-center {
+  flex: 1;
+  text-align: center;
+}
+
+.title {
+  display: block;
+  font-size: 56rpx;
+  font-weight: 700;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 2rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  margin-top: 8rpx;
+}
+
+/* 主题切换按钮 */
+.theme-btn {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(99, 102, 241, 0.1);
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.container.dark .theme-btn {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.theme-btn:active {
+  transform: scale(0.92);
+  background: rgba(99, 102, 241, 0.2);
+}
+
+.theme-icon {
+  font-size: 36rpx;
+}
+
+/* 主题选择弹窗 */
+.theme-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(8rpx);
+}
+
+.theme-content {
+  width: 560rpx;
+  background: white;
+  border-radius: 32rpx;
+  overflow: hidden;
+  box-shadow: 0 24rpx 80rpx rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.25s ease-out;
+}
+
+.container.dark .theme-content {
+  background: #1e293b;
+}
+
+.theme-header {
+  padding: 36rpx;
+  text-align: center;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.container.dark .theme-header {
+  border-bottom-color: #334155;
+}
+
+.theme-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.container.dark .theme-title {
+  color: #f1f5f9;
+}
+
+.theme-options {
+  padding: 16rpx;
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 32rpx;
+  border-radius: 20rpx;
+  margin-bottom: 12rpx;
+  transition: all 0.2s ease;
+}
+
+.theme-option:last-child {
+  margin-bottom: 0;
+}
+
+.theme-option:active {
+  background: rgba(99, 102, 241, 0.1);
+}
+
+.theme-option.selected {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
+}
+
+.option-icon {
+  font-size: 40rpx;
+  margin-right: 24rpx;
+}
+
+.option-name {
+  flex: 1;
+  font-size: 32rpx;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.container.dark .option-name {
+  color: #f1f5f9;
+}
+
+.option-check {
+  font-size: 32rpx;
+  color: #6366f1;
+  font-weight: 700;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== 内容区域 ===== */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+
+/* ===== 通用卡片 ===== */
+.card {
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: 32rpx;
+  box-shadow: 0 4rpx 24rpx rgba(99, 102, 241, 0.08);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.card-icon {
+  font-size: 36rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.card-badge {
+  font-size: 22rpx;
+  color: #f59e0b;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  padding: 8rpx 20rpx;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+}
+
+/* ===== 昨夜睡眠卡片 ===== */
+.last-night-card {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #3730a3 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.last-night-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 300rpx;
+  height: 300rpx;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.last-night-card .card-icon,
+.last-night-card .card-title {
+  color: white;
+}
+
+.sleep-summary {
+  display: flex;
+  align-items: center;
+  gap: 48rpx;
+  margin-bottom: 24rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.summary-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+}
+
+.summary-value {
+  font-size: 80rpx;
+  font-weight: 700;
+  background: linear-gradient(135deg, #a78bfa 0%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1;
+}
+
+.summary-unit {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.summary-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.detail-value {
+  font-size: 28rpx;
+  color: white;
+  font-weight: 500;
+}
+
+.detail-value.good {
+  color: #34d399;
+}
+
+.detail-value.warning {
+  color: #fbbf24;
+}
+
+/* ===== 今日建议卡片 ===== */
+.suggestion-card {
+  border-left: 6rpx solid var(--primary-color);
+  background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%);
+}
+
+.suggestion-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.bedtime-suggestion {
+  display: flex;
+  gap: 20rpx;
+}
+
+.suggestion-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 24rpx;
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.suggestion-icon {
+  font-size: 36rpx;
+}
+
+.suggestion-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.suggestion-label {
+  font-size: 22rpx;
+  color: var(--text-muted);
+}
+
+.suggestion-value {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.suggestion-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  padding: 20rpx 24rpx;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-radius: var(--radius-md);
+}
+
+.tip-icon {
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.tip-text {
+  font-size: 26rpx;
+  color: #92400e;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.week-avg {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.avg-label {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+.avg-value {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* ===== 卡片操作 ===== */
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16rpx;
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.last-night-card .card-actions {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.suggestion-card .card-actions {
+  border-top-color: #e5e7eb;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 28rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-full);
+  font-size: 26rpx;
+  color: white;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.action-btn:active {
+  transform: scale(0.96);
+}
+
+.suggestion-card .action-btn {
+  background: white;
+  color: var(--primary-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.action-btn.secondary {
+  background: #f1f5f9;
+  color: var(--text-secondary);
+}
+
+.action-icon {
+  font-size: 24rpx;
+}
+
+/* ===== 睡眠按钮区域 ===== */
+.sleep-section {
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+
+.sleep-button-container {
+  display: flex;
+  justify-content: center;
+  padding: 32rpx 0;
+}
+
+.sleep-button {
+  width: 380rpx;
+  height: 380rpx;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #6366f1 0%, #8b5cf6 50%, #a78bfa 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 20rpx 60rpx rgba(99, 102, 241, 0.4),
+    0 0 0 12rpx rgba(99, 102, 241, 0.1),
+    inset 0 -8rpx 24rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.sleep-button::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 15%;
+  width: 40%;
+  height: 30%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, transparent 100%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.sleep-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+}
+
+.sleep-button:active {
+  transform: scale(0.95);
+  box-shadow: 
+    0 12rpx 40rpx rgba(99, 102, 241, 0.35),
+    0 0 0 8rpx rgba(99, 102, 241, 0.15);
+}
+
+.sleep-button.sleeping {
+  background: linear-gradient(145deg, #3b82f6 0%, #6366f1 50%, #8b5cf6 100%);
+  box-shadow: 
+    0 20rpx 60rpx rgba(59, 130, 246, 0.4),
+    0 0 0 12rpx rgba(59, 130, 246, 0.1);
+  animation: sleepPulse 3s ease-in-out infinite;
+}
+
+.sleep-button.waiting {
+  background: linear-gradient(145deg, #f59e0b 0%, #fbbf24 50%, #fcd34d 100%);
+  box-shadow: 
+    0 20rpx 60rpx rgba(245, 158, 11, 0.4),
+    0 0 0 12rpx rgba(245, 158, 11, 0.1);
+}
+
+@keyframes sleepPulse {
+  0%, 100% { 
+    box-shadow: 
+      0 20rpx 60rpx rgba(59, 130, 246, 0.4),
+      0 0 0 12rpx rgba(59, 130, 246, 0.1);
+  }
+  50% { 
+    box-shadow: 
+      0 24rpx 80rpx rgba(59, 130, 246, 0.5),
+      0 0 0 20rpx rgba(59, 130, 246, 0.08);
+  }
+}
+
+.button-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+  position: relative;
+}
+
+.button-icon {
+  font-size: 100rpx;
+  margin-bottom: 16rpx;
+  filter: drop-shadow(0 4rpx 8rpx rgba(0, 0, 0, 0.2));
+}
+
+.button-text {
+  font-size: 32rpx;
+  color: #ffffff;
+  font-weight: 600;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+}
+
+.button-hint {
+  font-size: 30rpx;
+  color: rgba(255, 255, 255, 0.95);
+  margin-top: 12rpx;
+  font-weight: 600;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.15);
+}
+
+/* ===== 延迟设置 ===== */
+.delay-setting {
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: 32rpx;
+  box-shadow: var(--shadow-md);
+}
+
+.setting-label {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  margin-bottom: 24rpx;
+  text-align: center;
+  font-weight: 500;
+}
+
+.setting-input-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.input-btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  color: white;
+  font-size: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  box-shadow: 0 4rpx 16rpx rgba(99, 102, 241, 0.3);
+  transition: all var(--transition-fast);
+}
+
+.input-btn:active {
+  transform: scale(0.92);
+}
+
+.delay-input {
+  width: 140rpx;
+  height: 64rpx;
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--primary-color);
+  border: 2rpx solid #e5e7eb;
+  border-radius: var(--radius-md);
+  background: #f8fafc;
+}
+
+.setting-hint {
+  font-size: 24rpx;
+  color: var(--text-muted);
+  text-align: center;
+  display: block;
+}
+
+/* ===== 状态提示 ===== */
+.sleep-status {
+  text-align: center;
+  padding: 20rpx;
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.status-text {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  margin-bottom: 8rpx;
+}
+
+.status-text:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== 闹钟区域 ===== */
+.alarm-section {
+  width: 100%;
+}
+
+.alarm-card {
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: 32rpx;
+  box-shadow: var(--shadow-md);
+}
+
+.alarm-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 28rpx;
+}
+
+.alarm-icon {
+  font-size: 40rpx;
+}
+
+.alarm-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.alarm-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.alarm-time-setting {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.alarm-label {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.alarm-picker-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+}
+
+.alarm-picker-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 120rpx;
+  padding: 20rpx 28rpx;
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  border-radius: var(--radius-lg);
+  border: 2rpx solid var(--primary-color);
+  transition: all var(--transition-fast);
+}
+
+.alarm-picker-item:active {
+  transform: scale(0.97);
+}
+
+.picker-value {
+  font-size: 44rpx;
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.picker-unit {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  margin-top: 4rpx;
+}
+
+.picker-separator {
+  font-size: 40rpx;
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+/* ===== 倒计时显示 ===== */
+.alarm-countdown-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  padding: 20rpx;
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border-radius: var(--radius-lg);
+  border: 1rpx solid #86efac;
+}
+
+.countdown-label {
+  font-size: 26rpx;
+  color: #166534;
+}
+
+.countdown-time {
+  font-size: 36rpx;
+  color: #15803d;
+  font-weight: 700;
+}
+
+.alarm-switches {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.switch-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx 0;
+}
+
+.switch-label {
+  font-size: 30rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.alarm-status {
+  text-align: center;
+  padding: 20rpx;
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  border-radius: var(--radius-lg);
+}
+
+.alarm-status-text {
+  font-size: 26rpx;
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+/* ===== 音乐选择区域 ===== */
+.alarm-music-section {
+  padding-top: 24rpx;
+  border-top: 1rpx solid #f1f5f9;
+}
+
+.music-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.music-label {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.preview-btn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 24rpx;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  color: white;
+  border-radius: var(--radius-full);
+  font-size: 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(99, 102, 241, 0.3);
+  transition: all var(--transition-fast);
+}
+
+.preview-btn:active {
+  transform: scale(0.95);
+}
+
+.preview-icon,
+.preview-text {
+  font-size: 24rpx;
+}
+
+.music-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.music-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 24rpx;
+  background: #f8fafc;
+  border-radius: var(--radius-md);
+  border: 2rpx solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.music-item:active {
+  background: #f1f5f9;
+}
+
+.music-item.selected {
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  border-color: var(--primary-color);
+}
+
+.music-name {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.music-check {
+  font-size: 32rpx;
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+/* ===== 最近记录 ===== */
+.recent-records {
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: 32rpx;
+  box-shadow: var(--shadow-md);
+}
+
+.records-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 24rpx;
+}
+
+.record-item {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.record-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.record-date {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.record-time {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+.record-duration {
+  font-size: 26rpx;
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+.record-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-top: 12rpx;
+}
+
+.tag {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  background: #f1f5f9;
+  padding: 6rpx 16rpx;
+  border-radius: var(--radius-full);
+}

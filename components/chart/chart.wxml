@@ -1,0 +1,93 @@
+<!-- 折线图 -->
+<view class="chart-container" wx:if="{{type === 'line' && chartData.length > 0}}">
+  <view class="chart-wrapper">
+    <view class="chart-area">
+      <view class="y-axis">
+        <view class="y-label" wx:for="{{yLabels}}" wx:key="index">{{item}}</view>
+      </view>
+      <view class="chart-content">
+        <view class="chart-line">
+          <!-- 连接线 -->
+          <view 
+            class="line-segment" 
+            wx:for="{{chartData}}" 
+            wx:key="index"
+            wx:if="{{item.lineData}}"
+            style="left: {{item.lineData.startX}}%; bottom: {{item.lineData.startY}}%; width: {{item.lineData.distance}}%; transform: rotate({{item.lineData.angle}}deg); transform-origin: left bottom;"
+          ></view>
+          <!-- 数据点 -->
+          <view 
+            class="line-point" 
+            wx:for="{{chartData}}" 
+            wx:key="index"
+            style="left: {{(index / (chartData.length - 1 || 1)) * 100}}%; bottom: {{item.percentage}}%;"
+          >
+            <view class="point-dot"></view>
+            <view class="point-value">{{item.duration}}h</view>
+          </view>
+        </view>
+        <view class="x-axis">
+          <view 
+            class="x-label" 
+            wx:for="{{chartData}}" 
+            wx:key="index"
+            style="width: {{100 / chartData.length}}%;"
+          >
+            {{item.dateLabel}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 柱状图 -->
+<view class="chart-container" wx:if="{{type === 'bar' && chartData.length > 0}}">
+  <view class="chart-wrapper bar-wrapper">
+    <view class="bar-chart-area">
+      <view 
+        class="bar-item" 
+        wx:for="{{chartData}}" 
+        wx:key="index"
+      >
+        <view class="bar-column-container">
+          <view 
+            class="bar-fill" 
+            style="height: {{item.heightRpx}}rpx;"
+          ></view>
+        </view>
+        <view class="bar-label">{{item.dateLabel}}</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 饼图 -->
+<view class="chart-container" wx:if="{{type === 'pie' && chartData.length > 0}}">
+  <view class="pie-chart">
+    <view class="pie-wrapper">
+      <view class="pie-circle">
+        <!-- 使用半圆叠加实现饼图，确保从中心开始 -->
+        <view 
+          class="pie-segment" 
+          wx:for="{{chartData}}" 
+          wx:key="index"
+          style="background-color: {{item.color}}; transform: rotate({{item.startAngle}}deg);"
+        >
+          <view class="pie-half" style="transform: rotate({{item.angle}}deg);"></view>
+        </view>
+      </view>
+    </view>
+    <view class="pie-legend">
+      <view class="legend-item" wx:for="{{chartData}}" wx:key="index">
+        <view class="legend-color" style="background-color: {{item.color}};"></view>
+        <text class="legend-text">{{item.label}} ({{item.value}}%)</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 空状态 -->
+<view class="chart-empty" wx:if="{{chartData.length === 0}}">
+  <text>暂无数据</text>
+</view>

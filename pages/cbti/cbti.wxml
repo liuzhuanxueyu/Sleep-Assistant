@@ -1,0 +1,235 @@
+<!--pages/cbti/cbti.wxml-->
+<view class="container">
+  <!-- 头部信息 -->
+  <view class="header">
+    <text class="title">CBT-I 睡眠干预</text>
+    <text class="subtitle">认知行为治疗 · 科学改善睡眠</text>
+  </view>
+
+  <!-- 睡眠效率卡片 -->
+  <view class="card se-card">
+    <view class="card-header">
+      <text class="card-title">💤 本周睡眠效率</text>
+      <text class="card-hint">SE = 实际睡眠 / 卧床时间</text>
+    </view>
+    <view class="se-display">
+      <view class="se-circle {{seLevel}}">
+        <text class="se-value">{{sleepEfficiency || '--'}}%</text>
+        <text class="se-label">SE</text>
+      </view>
+      <view class="se-info">
+        <view class="se-item">
+          <text class="se-item-label">平均睡眠</text>
+          <text class="se-item-value">{{avgSleepTime || '--'}} 小时</text>
+        </view>
+        <view class="se-item">
+          <text class="se-item-label">平均卧床</text>
+          <text class="se-item-value">{{avgBedTime || '--'}} 小时</text>
+        </view>
+        <view class="se-item">
+          <text class="se-item-label">目标</text>
+          <text class="se-item-value">≥ 85%</text>
+        </view>
+      </view>
+    </view>
+    <view class="se-trend" wx:if="{{seTrend}}">
+      <text class="trend-icon">{{seTrend > 0 ? '📈' : (seTrend < 0 ? '📉' : '➡️')}}</text>
+      <text class="trend-text">{{seTrendText}}</text>
+    </view>
+  </view>
+
+  <!-- 就寝窗口卡片 -->
+  <view class="card window-card">
+    <view class="card-header">
+      <text class="card-title">🌙 建议就寝窗口</text>
+      <text class="card-hint">基于 CBT-I 动态调整</text>
+    </view>
+    
+    <view class="time-window">
+      <view class="window-item">
+        <text class="window-label">建议入睡</text>
+        <text class="window-time">{{suggestedBedtime || '--:--'}}</text>
+      </view>
+      <view class="window-arrow">→</view>
+      <view class="window-item">
+        <text class="window-label">固定起床</text>
+        <text class="window-time wake-time">{{fixedWakeTime || '--:--'}}</text>
+      </view>
+    </view>
+    
+    <view class="window-duration">
+      <text class="duration-text">建议卧床时长：{{suggestedBedDuration || '--'}} 小时</text>
+    </view>
+    
+    <!-- 设置固定起床时间 -->
+    <view class="wake-setting">
+      <text class="setting-label">设置固定起床时间</text>
+      <picker mode="time" value="{{fixedWakeTime}}" bindchange="onWakeTimeChange">
+        <view class="time-picker">
+          <text class="picker-value">{{fixedWakeTime || '07:00'}}</text>
+          <text class="picker-icon">▼</text>
+        </view>
+      </picker>
+    </view>
+    
+    <!-- 目标睡眠时长 -->
+    <view class="target-setting">
+      <text class="setting-label">目标睡眠时长</text>
+      <picker mode="selector" range="{{targetHoursArray}}" value="{{targetSleepHoursIndex}}" bindchange="onTargetHoursChange">
+        <view class="time-picker">
+          <text class="picker-value">{{targetSleepHours}} 小时</text>
+          <text class="picker-icon">▼</text>
+        </view>
+      </picker>
+    </view>
+    
+    <view class="adjustment-info" wx:if="{{lastAdjustment}}">
+      <text class="adjust-icon">ℹ️</text>
+      <text class="adjust-text">{{lastAdjustment}}</text>
+    </view>
+  </view>
+
+  <!-- 提醒设置 -->
+  <view class="card reminder-card">
+    <view class="card-header">
+      <text class="card-title">⏰ 智能提醒</text>
+    </view>
+    
+    <view class="reminder-list">
+      <view class="reminder-item">
+        <view class="reminder-info">
+          <text class="reminder-icon">🌙</text>
+          <view class="reminder-text">
+            <text class="reminder-name">就寝提醒</text>
+            <text class="reminder-desc">{{suggestedBedtime || '--:--'}} 提醒准备睡觉</text>
+          </view>
+        </view>
+        <switch checked="{{bedtimeReminderEnabled}}" bindchange="onBedtimeReminderChange" color="#4A90E2"/>
+      </view>
+      
+      <view class="reminder-item">
+        <view class="reminder-info">
+          <text class="reminder-icon">☕</text>
+          <view class="reminder-text">
+            <text class="reminder-name">咖啡因截止提醒</text>
+            <text class="reminder-desc">{{caffeineStopTime || '14:00'}} 后避免咖啡因</text>
+          </view>
+        </view>
+        <switch checked="{{caffeineReminderEnabled}}" bindchange="onCaffeineReminderChange" color="#4A90E2"/>
+      </view>
+      
+      <view class="reminder-item">
+        <view class="reminder-info">
+          <text class="reminder-icon">📱</text>
+          <view class="reminder-text">
+            <text class="reminder-name">屏幕时间提醒</text>
+            <text class="reminder-desc">睡前1小时减少屏幕使用</text>
+          </view>
+        </view>
+        <switch checked="{{screenReminderEnabled}}" bindchange="onScreenReminderChange" color="#4A90E2"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- 放松例程 -->
+  <view class="card routine-card">
+    <view class="card-header">
+      <text class="card-title">🧘 睡前放松例程</text>
+      <text class="card-hint">建议睡前30分钟开始</text>
+    </view>
+    
+    <view class="routine-list">
+      <view class="routine-item" bindtap="startRoutine" data-type="breathing">
+        <view class="routine-icon-wrapper breathing">
+          <text class="routine-icon">🌬️</text>
+        </view>
+        <view class="routine-info">
+          <text class="routine-name">4-7-8 呼吸法</text>
+          <text class="routine-duration">约 5 分钟</text>
+        </view>
+        <text class="routine-arrow">→</text>
+      </view>
+      
+      <view class="routine-item" bindtap="startRoutine" data-type="muscle">
+        <view class="routine-icon-wrapper muscle">
+          <text class="routine-icon">💪</text>
+        </view>
+        <view class="routine-info">
+          <text class="routine-name">渐进式肌肉放松</text>
+          <text class="routine-duration">约 10 分钟</text>
+        </view>
+        <text class="routine-arrow">→</text>
+      </view>
+      
+      <view class="routine-item" bindtap="startRoutine" data-type="meditation">
+        <view class="routine-icon-wrapper meditation">
+          <text class="routine-icon">🧘</text>
+        </view>
+        <view class="routine-info">
+          <text class="routine-name">正念冥想</text>
+          <text class="routine-duration">约 10 分钟</text>
+        </view>
+        <text class="routine-arrow">→</text>
+      </view>
+      
+      <view class="routine-item" bindtap="startRoutine" data-type="story">
+        <view class="routine-icon-wrapper story">
+          <text class="routine-icon">📖</text>
+        </view>
+        <view class="routine-info">
+          <text class="routine-name">睡眠故事</text>
+          <text class="routine-duration">约 15 分钟</text>
+        </view>
+        <text class="routine-arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- CBT-I 原理说明 -->
+  <view class="card info-card">
+    <view class="card-header" bindtap="toggleCbtiInfo">
+      <text class="card-title">📚 什么是 CBT-I？</text>
+      <text class="expand-icon">{{cbtiInfoExpanded ? '▼' : '▶'}}</text>
+    </view>
+    
+    <view class="info-content" wx:if="{{cbtiInfoExpanded}}">
+      <view class="info-section">
+        <text class="info-title">认知行为治疗-失眠症 (CBT-I)</text>
+        <text class="info-text">CBT-I 是治疗失眠的金标准非药物疗法，通过改变睡眠习惯和认知来改善睡眠质量。</text>
+      </view>
+      
+      <view class="info-section">
+        <text class="info-title">核心原则</text>
+        <view class="principle-list">
+          <view class="principle-item">
+            <text class="principle-num">1</text>
+            <text class="principle-text">睡眠限制：限制卧床时间，提高睡眠效率</text>
+          </view>
+          <view class="principle-item">
+            <text class="principle-num">2</text>
+            <text class="principle-text">刺激控制：床只用于睡眠，建立条件反射</text>
+          </view>
+          <view class="principle-item">
+            <text class="principle-num">3</text>
+            <text class="principle-text">固定起床时间：无论睡多少都按时起床</text>
+          </view>
+          <view class="principle-item">
+            <text class="principle-num">4</text>
+            <text class="principle-text">放松训练：睡前进行放松练习</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="info-section">
+        <text class="info-title">动态调整规则</text>
+        <text class="info-text">• 睡眠效率 ≥ 90%：卧床时间 +15 分钟</text>
+        <text class="info-text">• 睡眠效率 85-90%：保持不变</text>
+        <text class="info-text">• 睡眠效率 &lt; 85%：卧床时间 -15 分钟</text>
+        <text class="info-text">• 最短卧床时间不低于 5 小时</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+
+

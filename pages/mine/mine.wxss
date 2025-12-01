@@ -1,0 +1,179 @@
+/* pages/mine/mine.wxss */
+.container {
+  padding: 24rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* 卡片样式 - 统一优化 */
+.card {
+  background-color: white;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin: 0 auto 24rpx;
+  width: 90%;
+  max-width: 750rpx;
+  box-shadow: 0 4rpx 12rpx rgba(74, 144, 226, 0.1);
+  box-sizing: border-box;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24rpx;
+}
+
+/* 用户信息卡片 */
+.user-card {
+  padding: 40rpx;
+  background: linear-gradient(135deg, #4A90E2 0%, #6BA3E8 100%);
+  color: white;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+  margin-right: 24rpx;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 12rpx;
+}
+
+.user-desc {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+/* 授权按钮 */
+.auth-btn {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2rpx solid rgba(255, 255, 255, 0.5);
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.auth-btn:active {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.login-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* 统计网格 */
+.stats-grid {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 16rpx;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #4A90E2;
+  margin-bottom: 12rpx;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+  text-align: center;
+}
+
+/* 详细统计 */
+.detail-card {
+  padding: 24rpx 32rpx;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.detail-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 功能按钮卡片 */
+.action-card {
+  padding: 24rpx;
+}
+
+.clear-btn {
+  width: 100%;
+  background-color: #fff;
+  color: #f44336;
+  border: 2rpx solid #ffebee;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.clear-btn:active {
+  background-color: #ffebee;
+  border-color: #f44336;
+}
+
+.btn-icon {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+/* 加载状态 */
+.loading-tip {
+  text-align: center;
+  padding: 60rpx;
+  color: #999;
+  font-size: 28rpx;
+}

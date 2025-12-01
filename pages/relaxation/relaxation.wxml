@@ -1,0 +1,78 @@
+<!--pages/relaxation/relaxation.wxml-->
+<view class="container {{type}}">
+  <!-- 背景动画 -->
+  <view class="bg-animation">
+    <view class="circle circle-1"></view>
+    <view class="circle circle-2"></view>
+    <view class="circle circle-3"></view>
+  </view>
+
+  <!-- 头部信息 -->
+  <view class="header">
+    <text class="title">{{title}}</text>
+    <text class="subtitle">{{subtitle}}</text>
+  </view>
+
+  <!-- 主要内容区 -->
+  <view class="main-content">
+    <!-- 当前步骤指示 -->
+    <view class="step-indicator">
+      <view class="step-icon-wrapper {{isPlaying ? 'playing' : ''}}">
+        <text class="step-icon">{{routines[type].steps[currentStep >= routines[type].steps.length ? routines[type].steps.length - 1 : currentStep].icon}}</text>
+      </view>
+      <text class="step-action">{{routines[type].steps[currentStep >= routines[type].steps.length ? routines[type].steps.length - 1 : currentStep].action}}</text>
+    </view>
+
+    <!-- 倒计时显示 -->
+    <view class="countdown-display">
+      <view class="countdown-circle">
+        <view class="progress-ring">
+          <view class="progress-fill" style="--progress: {{progress}}%;"></view>
+        </view>
+        <view class="countdown-inner">
+          <text class="countdown-time">{{countdownText}}</text>
+          <text class="countdown-label">{{isPlaying ? '进行中' : (isPaused ? '已暂停' : '准备开始')}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 指导文字 -->
+    <view class="instruction-card">
+      <text class="instruction-text">{{routines[type].steps[currentStep >= routines[type].steps.length ? routines[type].steps.length - 1 : currentStep].instruction}}</text>
+    </view>
+
+    <!-- 进度指示 -->
+    <view class="progress-bar">
+      <view class="progress-fill-bar" style="width: {{progress}}%;"></view>
+    </view>
+    <text class="progress-text">完成度 {{progress}}%</text>
+  </view>
+
+  <!-- 控制按钮 -->
+  <view class="controls">
+    <view class="control-btn reset-btn" bindtap="resetExercise">
+      <text class="btn-icon">🔄</text>
+      <text class="btn-text">重置</text>
+    </view>
+    
+    <view class="control-btn play-btn {{isPlaying ? 'playing' : ''}}" bindtap="togglePlay">
+      <text class="btn-icon">{{isPlaying ? '⏸️' : '▶️'}}</text>
+      <text class="btn-text">{{isPlaying ? '暂停' : (isPaused ? '继续' : '开始')}}</text>
+    </view>
+    
+    <view class="control-btn back-btn" bindtap="navigateBack">
+      <text class="btn-icon">✕</text>
+      <text class="btn-text">退出</text>
+    </view>
+  </view>
+
+  <!-- 呼吸指示器（仅呼吸训练显示） -->
+  <view class="breath-indicator" wx:if="{{type === 'breathing' && isPlaying}}">
+    <view class="breath-circle {{routines[type].steps[currentStep >= routines[type].steps.length ? 1 : currentStep].phase}}">
+      <view class="breath-inner"></view>
+    </view>
+  </view>
+</view>
+
+
+

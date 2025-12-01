@@ -1,0 +1,64 @@
+<!--pages/recordDetail/recordDetail.wxml-->
+<view class="container">
+  <!-- 顶部背景 -->
+  <view class="header-bg">
+    <image class="bg-image" src="/images/record-detail-bg.png" mode="aspectFill"></image>
+  </view>
+
+  <!-- 记录详情卡片 -->
+  <view class="content-wrapper">
+    <view class="card detail-card" wx:if="{{record}}">
+      <view class="detail-header">
+        <text class="detail-date">{{record.date}}</text>
+        <text class="detail-time">{{record.sleepStart}} - {{record.sleepEnd}}</text>
+      </view>
+
+      <view class="detail-section">
+        <view class="detail-item">
+          <text class="detail-label">睡眠时长</text>
+          <text class="detail-value duration">{{record.duration}} 小时</text>
+        </view>
+
+        <view class="detail-item" wx:if="{{record.remark}}">
+          <text class="detail-label">备注</text>
+          <text class="detail-value remark">{{record.remark}}</text>
+        </view>
+
+        <view class="detail-item">
+          <text class="detail-label">记录时间</text>
+          <text class="detail-value time">{{createTimeLabel}}</text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="action-buttons">
+        <button class="btn-edit" bindtap="editRecord">
+          <image class="btn-icon" src="/images/edit.png"></image>
+          <text>编辑</text>
+        </button>
+        <button class="btn-delete" bindtap="deleteRecord">
+          <image class="btn-icon" src="/images/delete.png"></image>
+          <text>删除</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-tip" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 错误状态 -->
+    <view class="error-tip" wx:if="{{error && !loading}}">
+      <text>{{error}}</text>
+      <button class="btn-retry" bindtap="loadRecord">重试</button>
+    </view>
+  </view>
+</view>
+
+
+
+
+
+
+

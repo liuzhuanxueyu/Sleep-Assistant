@@ -1,0 +1,141 @@
+<!--pages/record/record.wxml-->
+<view class="container {{theme === 'dark' ? 'dark' : ''}}">
+  <!-- 待确认记录提示 -->
+  <view class="pending-section" wx:if="{{hasPending}}">
+    <view class="pending-header">
+      <view class="pending-title">
+        <text class="pending-icon">⚠️</text>
+        <text class="pending-text">待确认记录 ({{pendingRecords.length}})</text>
+      </view>
+      <view class="confirm-all-btn" bindtap="confirmAllPending">
+        <text>全部确认</text>
+      </view>
+    </view>
+    
+    <scroll-view class="pending-list" scroll-x>
+      <view class="pending-item" wx:for="{{pendingRecords}}" wx:key="_id">
+        <view class="pending-info">
+          <text class="pending-date">{{item.date}}</text>
+          <text class="pending-time">{{item.sleepStart}} - {{item.sleepEnd}}</text>
+          <text class="pending-duration">{{item.duration}} 小时</text>
+        </view>
+        <view class="pending-actions">
+          <view class="action-btn edit" bindtap="confirmRecord" data-id="{{item._id}}">
+            <text>编辑</text>
+          </view>
+          <view class="action-btn confirm" bindtap="quickConfirm" data-id="{{item._id}}">
+            <text>✓</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 快捷添加按钮 -->
+  <view class="quick-add-card" bindtap="goToAddRecord">
+    <view class="quick-add-icon">➕</view>
+    <view class="quick-add-text">
+      <text class="add-title">添加详细记录</text>
+      <text class="add-desc">记录标签、睡眠质量等详细信息</text>
+    </view>
+    <text class="quick-add-arrow">→</text>
+  </view>
+
+  <!-- 快速记录卡片 -->
+  <view class="card">
+    <view class="card-title">⚡ 快速记录</view>
+    
+    <!-- 日期选择 -->
+    <view class="form-item">
+      <text class="label">日期</text>
+      <picker mode="date" value="{{selectedDate}}" bindchange="onDateChange" class="picker">
+        <view class="picker-text">{{selectedDate}}</view>
+      </picker>
+    </view>
+    
+    <!-- 时间选择行 -->
+    <view class="time-row">
+      <view class="time-item">
+        <text class="time-label">入睡</text>
+        <picker mode="time" value="{{sleepStart}}" bindchange="onSleepStartChange">
+          <view class="time-value {{sleepStart ? 'selected' : ''}}">
+            {{sleepStart || '选择'}}
+          </view>
+        </picker>
+      </view>
+      <text class="time-separator">→</text>
+      <view class="time-item">
+        <text class="time-label">起床</text>
+        <picker mode="time" value="{{sleepEnd}}" bindchange="onSleepEndChange">
+          <view class="time-value {{sleepEnd ? 'selected' : ''}}">
+            {{sleepEnd || '选择'}}
+          </view>
+        </picker>
+      </view>
+      <view class="duration-display" wx:if="{{duration}}">
+        <text class="duration-value">{{duration}}</text>
+        <text class="duration-unit">小时</text>
+      </view>
+    </view>
+    
+    <!-- 备注输入 -->
+    <view class="remark-section">
+      <textarea 
+        class="textarea" 
+        placeholder="添加备注（可选）" 
+        value="{{remark}}"
+        bindinput="onRemarkInput"
+        maxlength="200"
+        auto-height
+      ></textarea>
+    </view>
+    
+    <!-- 保存按钮 -->
+    <button class="save-btn {{canSave ? '' : 'disabled'}}" bindtap="saveRecord" disabled="{{!canSave}}">
+      <text class="btn-icon">💾</text>
+      <text>保存记录</text>
+    </button>
+  </view>
+  
+  <!-- 今日记录列表 -->
+  <view class="card" wx:if="{{records.length > 0}}">
+    <view class="card-title">📋 {{selectedDate}} 的记录 ({{records.length}})</view>
+    <view class="record-list">
+      <view class="record-item" wx:for="{{records}}" wx:key="_id">
+        <view class="record-main" bindtap="goDetail" data-id="{{item._id}}">
+          <view class="record-time-info">
+            <text class="record-time">{{item.sleepStart}} - {{item.sleepEnd}}</text>
+            <view class="record-badge" wx:if="{{!item.confirmed}}">待确认</view>
+          </view>
+          <view class="record-stats">
+            <text class="record-duration">{{item.duration}} 小时</text>
+            <text class="record-quality" wx:if="{{item.qualityRating}}">
+              {{item.qualityRating === 5 ? '😊' : (item.qualityRating === 4 ? '🙂' : (item.qualityRating === 3 ? '😐' : (item.qualityRating === 2 ? '😞' : '😫')))}}
+            </text>
+          </view>
+          <view class="record-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+            <text class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+          </view>
+          <view class="record-remark" wx:if="{{item.remark}}">{{item.remark}}</view>
+        </view>
+        <view class="record-actions">
+          <view class="action-icon" bindtap="editRecord" data-id="{{item._id}}">✏️</view>
+          <view class="action-icon delete" catchtap="deleteRecord" data-id="{{item._id}}">🗑️</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 空状态提示 -->
+  <view class="empty-tip" wx:if="{{records.length === 0 && !loading}}">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">{{selectedDate}} 还没有记录</text>
+    <text class="tip-hint">使用上方快速记录添加</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-tip" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+</view>

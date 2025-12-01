@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "chart": "/components/chart/chart"
+  },
+  "navigationBarTitleText": "睡眠报告详情"
+}

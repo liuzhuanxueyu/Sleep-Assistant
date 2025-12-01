@@ -1,0 +1,145 @@
+<!--pages/envCheck/envCheck.wxml-->
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="title">🔊 睡眠环境检测</text>
+    <text class="subtitle">检测环境噪音水平，优化睡眠环境</text>
+  </view>
+
+  <!-- 检测区域 -->
+  <view class="check-area">
+    <!-- 未检测状态 -->
+    <view class="start-section" wx:if="{{!isChecking && !checkCompleted}}">
+      <view class="mic-icon">🎤</view>
+      <text class="start-hint">点击开始检测环境噪音</text>
+      <text class="start-desc">检测时长约 {{checkDuration}} 秒</text>
+      <button class="start-btn" bindtap="startCheck">开始检测</button>
+    </view>
+
+    <!-- 检测中 -->
+    <view class="checking-section" wx:if="{{isChecking}}">
+      <view class="countdown-circle">
+        <view class="countdown-inner">
+          <text class="countdown-value">{{countdownText}}</text>
+          <text class="countdown-label">秒</text>
+        </view>
+      </view>
+      <view class="checking-info">
+        <text class="checking-text">正在检测中...</text>
+        <text class="realtime-value">实时峰值: {{maxVolume}} dB</text>
+      </view>
+      <view class="sound-wave">
+        <view class="wave-bar" wx:for="{{[1,2,3,4,5,6,7,8,9]}}" wx:key="*this" style="animation-delay: {{item * 0.1}}s;"></view>
+      </view>
+      <button class="stop-btn" bindtap="stopCheck">停止检测</button>
+    </view>
+
+    <!-- 检测完成 -->
+    <view class="result-section" wx:if="{{checkCompleted}}">
+      <!-- 评分圆环 -->
+      <view class="score-circle {{noiseLevel}}">
+        <view class="score-inner">
+          <text class="score-value">{{noiseScore}}</text>
+          <text class="score-label">环境评分</text>
+        </view>
+      </view>
+
+      <!-- 噪音等级 -->
+      <view class="level-badge {{noiseLevel}}">
+        <text class="level-text">{{noiseLevelText}}</text>
+      </view>
+
+      <!-- 详细数据 -->
+      <view class="result-details">
+        <view class="detail-item">
+          <text class="detail-icon">📊</text>
+          <view class="detail-content">
+            <text class="detail-label">平均噪音</text>
+            <text class="detail-value">{{avgVolume}} dB</text>
+          </view>
+        </view>
+        <view class="detail-item">
+          <text class="detail-icon">📈</text>
+          <view class="detail-content">
+            <text class="detail-label">峰值噪音</text>
+            <text class="detail-value">{{maxVolume}} dB</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 建议 -->
+      <view class="suggestions-card" wx:if="{{suggestions.length > 0}}">
+        <text class="suggestions-title">💡 改善建议</text>
+        <view class="suggestions-list">
+          <view class="suggestion-item" wx:for="{{suggestions}}" wx:key="*this">
+            <text class="suggestion-bullet">•</text>
+            <text class="suggestion-text">{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="result-actions">
+        <button class="recheck-btn" bindtap="recheck">重新检测</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 参考标准 -->
+  <view class="reference-card">
+    <text class="reference-title">📋 噪音参考标准</text>
+    <view class="reference-list">
+      <view class="reference-item">
+        <view class="ref-bar excellent"></view>
+        <text class="ref-range">&lt; 30 dB</text>
+        <text class="ref-desc">非常安静（理想睡眠环境）</text>
+      </view>
+      <view class="reference-item">
+        <view class="ref-bar good"></view>
+        <text class="ref-range">30-40 dB</text>
+        <text class="ref-desc">较安静（适合睡眠）</text>
+      </view>
+      <view class="reference-item">
+        <view class="ref-bar normal"></view>
+        <text class="ref-range">40-50 dB</text>
+        <text class="ref-desc">一般（可能影响入睡）</text>
+      </view>
+      <view class="reference-item">
+        <view class="ref-bar warning"></view>
+        <text class="ref-range">50-60 dB</text>
+        <text class="ref-desc">较吵（影响睡眠质量）</text>
+      </view>
+      <view class="reference-item">
+        <view class="ref-bar bad"></view>
+        <text class="ref-range">&gt; 60 dB</text>
+        <text class="ref-desc">很吵（不适合睡眠）</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="history-card" wx:if="{{historyRecords.length > 0}}">
+    <text class="history-title">📜 最近检测</text>
+    <view class="history-list">
+      <view class="history-item" wx:for="{{historyRecords}}" wx:key="date">
+        <view class="history-info">
+          <text class="history-date">{{item.date}} {{item.time}}</text>
+          <text class="history-score {{item.noiseLevel}}">{{item.noiseScore}}分</text>
+        </view>
+        <view class="history-data">
+          <text class="history-avg">平均 {{item.avgVolume}} dB</text>
+          <text class="history-max">峰值 {{item.maxVolume}} dB</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示 -->
+  <view class="tip-card">
+    <text class="tip-icon">ℹ️</text>
+    <text class="tip-text">检测结果仅供参考，实际感受可能因个人敏感度而异。建议在睡前进行检测以获得更准确的睡眠环境评估。</text>
+  </view>
+</view>
+
+
+

@@ -1,0 +1,515 @@
+/* pages/record/record.wxss */
+.container {
+  padding: 24rpx;
+  padding-bottom: 120rpx;
+  background: linear-gradient(165deg, #eef2ff 0%, #f8fafc 40%, #ffffff 100%);
+  min-height: 100vh;
+  transition: background 0.3s ease;
+}
+
+/* 深色模式 */
+.container.dark {
+  background: linear-gradient(165deg, #0f172a 0%, #1e1b4b 40%, #1e293b 100%);
+}
+
+.container.dark .pending-section {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.container.dark .pending-text {
+  color: #fbbf24;
+}
+
+.container.dark .confirm-all-btn {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.container.dark .pending-item {
+  background: #1e293b;
+}
+
+.container.dark .pending-date,
+.container.dark .pending-time {
+  color: #f1f5f9;
+}
+
+.container.dark .pending-duration {
+  color: #a78bfa;
+}
+
+.container.dark .card {
+  background: #1e293b;
+}
+
+.container.dark .section-title,
+.container.dark .label {
+  color: #f1f5f9;
+}
+
+.container.dark .record-item {
+  background: #334155;
+  border-color: #475569;
+}
+
+.container.dark .record-date {
+  color: #f1f5f9;
+}
+
+.container.dark .record-time,
+.container.dark .record-remark {
+  color: #94a3b8;
+}
+
+.container.dark .record-duration {
+  color: #a78bfa;
+}
+
+.container.dark .picker-value {
+  color: #a78bfa;
+  background: rgba(99, 102, 241, 0.2);
+}
+
+.container.dark .empty-tip {
+  color: #64748b;
+}
+
+.container.dark .input,
+.container.dark .textarea {
+  background: #334155;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+.container.dark .add-btn {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+/* 待确认记录区域 */
+.pending-section {
+  background: #FFF8E1;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  border: 2rpx solid #FFE082;
+}
+
+.pending-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.pending-title {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.pending-icon {
+  font-size: 28rpx;
+}
+
+.pending-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #F57C00;
+}
+
+.confirm-all-btn {
+  background: #FF9800;
+  color: white;
+  padding: 12rpx 24rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.pending-list {
+  white-space: nowrap;
+}
+
+.pending-item {
+  display: inline-flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-right: 16rpx;
+  min-width: 280rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.pending-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+.pending-date {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.pending-time {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.pending-duration {
+  font-size: 24rpx;
+  color: #4A90E2;
+  font-weight: 500;
+}
+
+.pending-actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+.pending-actions .action-btn {
+  flex: 1;
+  padding: 12rpx;
+  border-radius: 12rpx;
+  text-align: center;
+  font-size: 24rpx;
+}
+
+.pending-actions .action-btn.edit {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.pending-actions .action-btn.confirm {
+  background: #4CAF50;
+  color: white;
+}
+
+/* 快捷添加卡片 */
+.quick-add-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  background: linear-gradient(135deg, #4A90E2 0%, #6BA3E8 100%);
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(74, 144, 226, 0.3);
+}
+
+.quick-add-icon {
+  font-size: 48rpx;
+}
+
+.quick-add-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.add-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: white;
+}
+
+.add-desc {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 4rpx;
+}
+
+.quick-add-arrow {
+  font-size: 32rpx;
+  color: white;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: white;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(74, 144, 226, 0.08);
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24rpx;
+}
+
+/* 表单项 */
+.form-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.label {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.picker-text {
+  font-size: 30rpx;
+  color: #4A90E2;
+  padding: 8rpx 20rpx;
+  background: #f0f7ff;
+  border-radius: 12rpx;
+}
+
+/* 时间选择行 */
+.time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.time-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.time-label {
+  font-size: 24rpx;
+  color: #888;
+}
+
+.time-value {
+  font-size: 36rpx;
+  color: #ccc;
+  padding: 12rpx 24rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  min-width: 120rpx;
+  text-align: center;
+}
+
+.time-value.selected {
+  color: #4A90E2;
+  background: #f0f7ff;
+  font-weight: 500;
+}
+
+.time-separator {
+  font-size: 32rpx;
+  color: #ccc;
+}
+
+.duration-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 20rpx;
+  background: linear-gradient(135deg, #4A90E2 0%, #6BA3E8 100%);
+  border-radius: 12rpx;
+}
+
+.duration-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.duration-unit {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 备注区域 */
+.remark-section {
+  padding: 20rpx 0;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 80rpx;
+  padding: 20rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+/* 保存按钮 */
+.save-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #4A90E2 0%, #6BA3E8 100%);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  margin-top: 24rpx;
+}
+
+.save-btn.disabled {
+  background: #ccc;
+}
+
+.btn-icon {
+  font-size: 28rpx;
+}
+
+/* 记录列表 */
+.record-list {
+  margin-top: 16rpx;
+}
+
+.record-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-main {
+  flex: 1;
+}
+
+.record-time-info {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.record-time {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.record-badge {
+  font-size: 20rpx;
+  color: #FF9800;
+  background: #FFF3E0;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+.record-stats {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 8rpx;
+}
+
+.record-duration {
+  font-size: 28rpx;
+  color: #4A90E2;
+  font-weight: 500;
+}
+
+.record-quality {
+  font-size: 24rpx;
+}
+
+.record-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-bottom: 8rpx;
+}
+
+.tag {
+  font-size: 20rpx;
+  color: #666;
+  background: #f5f5f5;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+.record-remark {
+  font-size: 24rpx;
+  color: #888;
+  line-height: 1.5;
+}
+
+.record-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-left: 16rpx;
+}
+
+.action-icon {
+  font-size: 28rpx;
+  padding: 12rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+}
+
+.action-icon.delete {
+  background: #FFEBEE;
+}
+
+/* 空状态 */
+.empty-tip {
+  text-align: center;
+  padding: 80rpx 40rpx;
+  color: #999;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.tip-hint {
+  font-size: 24rpx;
+  color: #ccc;
+}
+
+/* 加载状态 */
+.loading-tip {
+  text-align: center;
+  padding: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid #f0f0f0;
+  border-top-color: #4A90E2;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

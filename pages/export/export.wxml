@@ -1,0 +1,67 @@
+<!--pages/export/export.wxml-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="header">
+    <text class="title">导出数据</text>
+    <text class="subtitle">将睡眠记录导出为 CSV 文件</text>
+  </view>
+
+  <!-- 日期范围选择 -->
+  <view class="card date-card">
+    <view class="card-title">选择日期范围</view>
+    
+    <view class="date-item">
+      <text class="date-label">开始日期</text>
+      <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange" class="picker">
+        <view class="picker-text">{{startDate || '请选择'}}</view>
+      </picker>
+    </view>
+
+    <view class="date-item">
+      <text class="date-label">结束日期</text>
+      <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange" class="picker">
+        <view class="picker-text">{{endDate || '请选择'}}</view>
+      </picker>
+    </view>
+
+    <button class="btn-reset" bindtap="resetDateRange">重置为全部</button>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="card stats-card" wx:if="{{recordCount > 0}}">
+    <view class="stats-item">
+      <text class="stats-label">记录数量</text>
+      <text class="stats-value">{{recordCount}} 条</text>
+    </view>
+    <view class="stats-item">
+      <text class="stats-label">日期范围</text>
+      <text class="stats-value">{{dateRangeText}}</text>
+    </view>
+  </view>
+
+  <!-- 导出按钮 -->
+  <view class="action-section">
+    <button class="btn-export" bindtap="exportData" disabled="{{recordCount === 0}}">
+      <image class="btn-icon" src="/images/export.png"></image>
+      <text>导出 CSV 文件</text>
+    </button>
+  </view>
+
+  <!-- 说明文字 -->
+  <view class="tip-section">
+    <text class="tip-text">• 导出文件将包含选中日期范围内的所有睡眠记录</text>
+    <text class="tip-text">• CSV 文件可通过 Excel 或其他表格软件打开</text>
+    <text class="tip-text">• 文件将保存到本地，可通过文件管理器查看</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-tip" wx:if="{{loading}}">
+    <text>准备导出中...</text>
+  </view>
+</view>
+
+
+
+
+
+

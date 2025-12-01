@@ -1,0 +1,293 @@
+<!--pages/home/home.wxml-->
+<view class="container {{theme === 'dark' ? 'dark' : ''}}">
+  <view class="header">
+    <view class="header-top">
+      <view class="header-left"></view>
+      <view class="header-center">
+        <text class="title">睡眠助手</text>
+      </view>
+      <view class="header-right">
+        <view class="theme-btn" bindtap="showThemeModal">
+          <text class="theme-icon">{{themeMode === 'dark' ? '🌙' : (themeMode === 'light' ? '☀️' : '🌓')}}</text>
+        </view>
+      </view>
+    </view>
+    <text class="subtitle">记录睡眠，改善健康</text>
+  </view>
+  
+  <!-- 主题选择弹窗 -->
+  <view class="theme-modal" wx:if="{{showThemeSelector}}" bindtap="hideThemeModal">
+    <view class="theme-content" catchtap>
+      <view class="theme-header">
+        <text class="theme-title">选择主题</text>
+      </view>
+      <view class="theme-options">
+        <view class="theme-option {{themeMode === 'light' ? 'selected' : ''}}" bindtap="selectTheme" data-mode="light">
+          <text class="option-icon">☀️</text>
+          <text class="option-name">浅色模式</text>
+          <text class="option-check" wx:if="{{themeMode === 'light'}}">✓</text>
+        </view>
+        <view class="theme-option {{themeMode === 'dark' ? 'selected' : ''}}" bindtap="selectTheme" data-mode="dark">
+          <text class="option-icon">🌙</text>
+          <text class="option-name">深色模式</text>
+          <text class="option-check" wx:if="{{themeMode === 'dark'}}">✓</text>
+        </view>
+        <view class="theme-option {{themeMode === 'system' ? 'selected' : ''}}" bindtap="selectTheme" data-mode="system">
+          <text class="option-icon">🌓</text>
+          <text class="option-name">跟随系统</text>
+          <text class="option-check" wx:if="{{themeMode === 'system'}}">✓</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="content">
+    <!-- 昨夜睡眠卡片 -->
+    <view class="card last-night-card" wx:if="{{hasLastNightData && !isSleeping && !isWaiting}}">
+      <view class="card-header">
+        <text class="card-icon">🌙</text>
+        <text class="card-title">昨夜睡眠</text>
+        <view class="card-badge" wx:if="{{!lastNightSleep.confirmed}}">待确认</view>
+      </view>
+      
+      <view class="sleep-summary">
+        <view class="summary-main">
+          <text class="summary-value">{{lastNightSleep.duration}}</text>
+          <text class="summary-unit">小时</text>
+        </view>
+        <view class="summary-details">
+          <view class="detail-item">
+            <text class="detail-label">入睡</text>
+            <text class="detail-value">{{lastNightSleep.sleepStart || '--'}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">起床</text>
+            <text class="detail-value">{{lastNightSleep.sleepEnd || '--'}}</text>
+          </view>
+          <view class="detail-item" wx:if="{{sleepEfficiency}}">
+            <text class="detail-label">效率</text>
+            <text class="detail-value {{sleepEfficiency >= 85 ? 'good' : 'warning'}}">{{sleepEfficiency}}%</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="card-actions">
+        <view class="action-btn" bindtap="confirmLastNightSleep">
+          <text class="action-icon">✏️</text>
+          <text>编辑/确认</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 今日建议卡片 -->
+    <view class="card suggestion-card" wx:if="{{!isSleeping && !isWaiting}}">
+      <view class="card-header">
+        <text class="card-icon">💡</text>
+        <text class="card-title">今日建议</text>
+      </view>
+      
+      <view class="suggestion-content">
+        <view class="bedtime-suggestion">
+          <view class="suggestion-item">
+            <text class="suggestion-icon">🛏️</text>
+            <view class="suggestion-text">
+              <text class="suggestion-label">建议入睡时间</text>
+              <text class="suggestion-value">{{suggestedBedtime || '--:--'}}</text>
+            </view>
+          </view>
+          <view class="suggestion-item">
+            <text class="suggestion-icon">☀️</text>
+            <view class="suggestion-text">
+              <text class="suggestion-label">固定起床时间</text>
+              <text class="suggestion-value">{{fixedWakeTime || '--:--'}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <view class="suggestion-tip" wx:if="{{todaySuggestion}}">
+          <text class="tip-icon">📌</text>
+          <text class="tip-text">{{todaySuggestion}}</text>
+        </view>
+        
+        <view class="week-avg" wx:if="{{weekAvgDuration}}">
+          <text class="avg-label">近7天平均睡眠</text>
+          <text class="avg-value">{{weekAvgDuration}} 小时</text>
+        </view>
+      </view>
+      
+      <view class="card-actions">
+        <view class="action-btn secondary" bindtap="goToCBTI">
+          <text class="action-icon">📊</text>
+          <text>CBT-I 设置</text>
+        </view>
+        <view class="action-btn secondary" bindtap="goToEnvCheck">
+          <text class="action-icon">🔊</text>
+          <text>环境检测</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 睡眠计时按钮 -->
+    <view class="sleep-section">
+      <view class="sleep-button-container">
+        <view 
+          class="sleep-button {{isSleeping ? 'sleeping' : (isWaiting ? 'waiting' : '')}}" 
+          bindtap="toggleSleep"
+        >
+          <view class="button-inner">
+            <text class="button-icon">{{isSleeping ? '🌙' : (isWaiting ? '⏰' : '💤')}}</text>
+            <text class="button-text">{{isSleeping ? '睡醒了' : (isWaiting ? '等待入睡中' : '我要睡觉了')}}</text>
+            <text class="button-hint" wx:if="{{isWaiting}}">{{countdownText}}</text>
+            <text class="button-hint" wx:if="{{isSleeping}}">{{sleepDuration}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 延迟设置（未开始睡眠时显示） -->
+      <view class="delay-setting" wx:if="{{!isSleeping && !isWaiting}}">
+        <view class="setting-label">入睡所需时间（分钟）</view>
+        <view class="setting-input-group">
+          <view class="input-btn" bindtap="adjustDelay" data-action="minus">-</view>
+          <input 
+            class="delay-input" 
+            type="number" 
+            value="{{delayMinutes}}" 
+            bindinput="onDelayInput"
+            placeholder="10"
+          />
+          <view class="input-btn" bindtap="adjustDelay" data-action="plus">+</view>
+        </view>
+        <text class="setting-hint">点击按钮后 {{delayMinutes === 0 ? '立即' : delayMinutes}} {{delayMinutes === 0 ? '开始计时' : '分钟开始计时'}}</text>
+      </view>
+      
+      <!-- 状态提示 -->
+      <view class="sleep-status" wx:if="{{isWaiting}}">
+        <text class="status-text">{{countdownText}} 后开始计时</text>
+        <text class="status-text">开始时间：{{sleepStartTime}}</text>
+      </view>
+      
+      <view class="sleep-status" wx:if="{{isSleeping}}">
+        <text class="status-text">开始时间：{{sleepStartTime}}</text>
+        <text class="status-text">正在记录睡眠中...</text>
+      </view>
+      
+      <!-- 闹钟设置 -->
+      <view class="alarm-section">
+        <view class="alarm-card">
+          <view class="alarm-header">
+            <text class="alarm-icon">⏰</text>
+            <text class="alarm-title">睡眠闹钟</text>
+          </view>
+          
+          <view class="alarm-content">
+            <view class="alarm-time-setting">
+              <text class="alarm-label">响铃倒计时</text>
+              <view class="alarm-picker-group">
+                <picker 
+                  mode="selector" 
+                  range="{{alarmHoursArray}}" 
+                  value="{{alarmHours}}"
+                  bindchange="onAlarmHoursChange"
+                >
+                  <view class="alarm-picker-item">
+                    <text class="picker-value">{{alarmHours}}</text>
+                    <text class="picker-unit">小时</text>
+                  </view>
+                </picker>
+                <text class="picker-separator">:</text>
+                <picker 
+                  mode="selector" 
+                  range="{{alarmMinutesArray}}" 
+                  value="{{alarmMinutes}}"
+                  bindchange="onAlarmMinutesChange"
+                >
+                  <view class="alarm-picker-item">
+                    <text class="picker-value">{{alarmMinutes}}</text>
+                    <text class="picker-unit">分钟</text>
+                  </view>
+                </picker>
+              </view>
+            </view>
+            
+            <!-- 倒计时显示 -->
+            <view class="alarm-countdown-display" wx:if="{{alarmEnabled && alarmCountdownText}}">
+              <text class="countdown-label">倒计时：</text>
+              <text class="countdown-time">{{alarmCountdownText}}</text>
+            </view>
+            
+            <view class="alarm-switches">
+              <view class="switch-item">
+                <text class="switch-label">启用闹钟</text>
+                <switch 
+                  checked="{{alarmEnabled}}" 
+                  bindchange="onAlarmSwitchChange"
+                  color="#4A90E2"
+                />
+              </view>
+              
+              <view class="switch-item" wx:if="{{alarmEnabled}}">
+                <text class="switch-label">震动</text>
+                <switch 
+                  checked="{{alarmVibrate}}" 
+                  bindchange="onVibrateSwitchChange"
+                  color="#4A90E2"
+                />
+              </view>
+              
+              <view class="switch-item" wx:if="{{alarmEnabled}}">
+                <text class="switch-label">铃声</text>
+                <switch 
+                  checked="{{alarmSound}}" 
+                  bindchange="onSoundSwitchChange"
+                  color="#4A90E2"
+                />
+              </view>
+            </view>
+            
+            <!-- 音乐选择 -->
+            <view class="alarm-music-section" wx:if="{{alarmEnabled}}">
+              <view class="music-header">
+                <text class="music-label">选择铃声</text>
+                <view class="preview-btn" bindtap="previewAlarmSound">
+                  <text class="preview-icon">{{isPreviewing ? '⏸️' : '▶️'}}</text>
+                  <text class="preview-text">{{isPreviewing ? '停止' : '试听'}}</text>
+                </view>
+              </view>
+              <view class="music-list">
+                <view 
+                  class="music-item {{item.id === selectedMusicId ? 'selected' : ''}}"
+                  wx:for="{{alarmMusicList}}"
+                  wx:key="id"
+                  bindtap="selectMusic"
+                  data-id="{{item.id}}"
+                >
+                  <text class="music-name">{{item.name}}</text>
+                  <text class="music-check" wx:if="{{item.id === selectedMusicId}}">✓</text>
+                </view>
+              </view>
+            </view>
+            
+            <view class="alarm-status" wx:if="{{alarmEnabled && (alarmHours > 0 || alarmMinutes > 0)}}">
+              <text class="alarm-status-text">倒计时 {{alarmHours > 0 ? alarmHours + '小时' : ''}}{{alarmMinutes > 0 ? alarmMinutes + '分钟' : ''}}后响铃</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 最近记录 -->
+      <view class="recent-records" wx:if="{{recentRecords.length > 0}}">
+        <view class="records-title">最近记录</view>
+        <view class="record-item" wx:for="{{recentRecords}}" wx:key="_id">
+          <view class="record-info">
+            <text class="record-date">{{item.date}}</text>
+            <text class="record-time">{{item.sleepStart}} - {{item.sleepEnd}}</text>
+            <text class="record-duration">时长：{{item.duration}} 小时</text>
+          </view>
+          <view class="record-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+            <text class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

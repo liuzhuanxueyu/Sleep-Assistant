@@ -1,0 +1,68 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/record/record",
+    "pages/analysis/analysis",
+    "pages/cbti/cbti",
+    "pages/aiChat/aiChat",
+    "pages/mine/mine",
+    "pages/recordDetail/recordDetail",
+    "pages/addRecord/addRecord",
+    "pages/analysisDetail/analysisDetail",
+    "pages/suggestDetail/suggestDetail",
+    "pages/settings/settings",
+    "pages/export/export",
+    "pages/relaxation/relaxation",
+    "pages/poster/poster",
+    "pages/envCheck/envCheck"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4A90E2",
+    "navigationBarTitleText": "睡眠助手",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#4A90E2",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/record/record",
+        "text": "记录",
+        "iconPath": "images/record.png",
+        "selectedIconPath": "images/record-active.png"
+      },
+      {
+        "pagePath": "pages/analysis/analysis",
+        "text": "分析",
+        "iconPath": "images/analysis.png",
+        "selectedIconPath": "images/analysis-active.png"
+      },
+      {
+        "pagePath": "pages/cbti/cbti",
+        "text": "CBT-I",
+        "iconPath": "images/suggest.png",
+        "selectedIconPath": "images/suggest-active.png"
+      },
+      {
+        "pagePath": "pages/aiChat/aiChat",
+        "text": "AI助手",
+        "iconPath": "images/mine.png",
+        "selectedIconPath": "images/mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "cloud": true
+}

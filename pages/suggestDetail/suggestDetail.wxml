@@ -1,0 +1,45 @@
+<!--pages/suggestDetail/suggestDetail.wxml-->
+<view class="container">
+  <!-- 顶部背景 -->
+  <view class="header-section">
+    <image class="header-bg" src="/images/suggest-detail-bg.png" mode="aspectFill"></image>
+    <view class="header-content">
+      <text class="header-title">助眠建议详情</text>
+    </view>
+  </view>
+
+  <!-- 建议内容卡片 -->
+  <view class="card content-card">
+    <view class="suggestion-item" wx:for="{{suggestions}}" wx:key="index">
+      <view class="suggestion-header">
+        <image class="suggestion-icon" src="{{item.icon}}" mode="aspectFit"></image>
+        <text class="suggestion-title">{{item.title}}</text>
+      </view>
+      <view class="suggestion-content">
+        <text class="suggestion-text">{{item.content}}</text>
+        <view class="suggestion-steps" wx:if="{{item.steps && item.steps.length > 0}}">
+          <view class="step-item" wx:for="{{item.steps}}" wx:key="*this" wx:for-item="step">
+            <text class="step-number">{{step.num}}</text>
+            <text class="step-text">{{step.text}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 返回按钮 -->
+  <view class="action-section">
+    <button class="btn-back" bindtap="goBack">
+      <image class="btn-icon" src="/images/back.png"></image>
+      <text>返回</text>
+    </button>
+  </view>
+</view>
+
+
+
+
+
+
+
+
